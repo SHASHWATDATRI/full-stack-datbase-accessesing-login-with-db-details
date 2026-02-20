@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hotel Admin Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 20px; }
+        .container { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 30px; overflow-x: auto; }
+        h1 { color: #2c3e50; text-align: center; }
+        h2 { color: #00adb5; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; font-size: 13px; }
+        th { background: #00adb5; color: white; }
+        tr:hover { background: #f9f9f9; }
+        .logout { float: right; background: #e94560; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <a href="/" class="logout">Logout</a>
+    <h1>Hotel Management Admin Panel</h1>
+
+    <div class="container">
+        <h2>Main Reservations</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Res ID</th>
+                    <th>Status</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Total Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in reservations %}
+                <tr>
+                    <td>{{ res.id }}</td>
+                    <td>{{ res.reservation_id }}</td>
+                    <td style="color: green; font-weight: bold;">{{ res.status }}</td>
+                    <td>{{ res.check_in }}</td>
+                    <td>{{ res.check_out }}</td>
+                    <td>{{ res.currency }} {{ res.total_amount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h2>Booked Rooms Details</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Room Type</th>
+                    <th>Adults</th>
+                    <th>Children</th>
+                    <th>Room Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in rooms %}
+                <tr>
+                    <td>{{ room.room_type }}</td>
+                    <td>{{ room.adults }}</td>
+                    <td>{{ room.children }}</td>
+                    <td>{{ room.room_total }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
